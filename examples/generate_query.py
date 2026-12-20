@@ -32,6 +32,7 @@ if __name__ == "__main__":
         description="Generate high-level evaluation queries."
     )
     parser.add_argument("--model", default=DEFAULT_MODEL, help="OpenAI model to use")
+    parser.add_argument("--output", default="./queries.txt", help="Output file path")
     args = parser.parse_args()
 
     description = ""
@@ -61,7 +62,8 @@ if __name__ == "__main__":
 
     result = openai_complete_if_cache(model=args.model, prompt=prompt)
 
-    file_path = "./queries.txt"
+    #file_path = "./queries.txt"
+    file_path = args.output
     with open(file_path, "w") as file:
         file.write(result)
 
